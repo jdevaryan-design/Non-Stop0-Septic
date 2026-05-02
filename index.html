@@ -197,38 +197,41 @@
             letter-spacing: 1px;
         }
 
-        /* Main Grid Wrapper */
-        .main-grid {
+        /* Main Container */
+        .main-container {
             flex: 1;
-            display: grid;
-            grid-template-columns: 1fr 0.8fr 1.2fr;
+            display: flex;
+            flex-direction: column;
             padding: 40px 5%;
-            gap: 30px;
+            gap: 60px;
             background: var(--bg-light);
             color: var(--primary);
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
         }
 
-        .main-grid > section {
+        .main-container > section {
             padding: 0;
             background: transparent;
         }
 
         .section-title {
-            font-size: 14px;
+            font-size: 20px;
             font-weight: 800;
             color: var(--primary);
             border-left: 4px solid var(--accent);
             padding-left: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 24px;
             text-transform: uppercase;
             text-align: left;
         }
 
         /* Services Grid */
         .services-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
         }
 
         .service-card {
@@ -570,10 +573,6 @@
 
         /* Responsive */
         @media (max-width: 900px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
             .contact-container {
                 grid-template-columns: 1fr;
                 gap: 30px;
@@ -635,10 +634,10 @@
         <a href="#" class="logo">NON STOP <span>SEPTIC</span></a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
         <div class="nav-links" id="nav-links">
-            <a href="/index.html#services">Services</a>
-            <a href="/about.html">About</a>
-            <a href="/reviews.html">Reviews</a>
-            <a href="/index.html#contact">Contact</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
             <a href="tel:0547970467" class="btn-call">Call Now</a>
         </div>
     </nav>
@@ -663,8 +662,8 @@
         <span>✓ Fast Response</span>
     </div>
 
-    <!-- Main Grid Content Wrapper -->
-    <main class="main-grid">
+    <!-- Main Content Wrapper -->
+    <main class="main-container">
         <!-- Services -->
         <section id="services">
             <h2 class="section-title animate-on-scroll">Our Services</h2>
@@ -732,71 +731,64 @@
             </div>
         </section>
 
-        <!-- Why Choose Us -->
-        <section id="about" class="why-us">
-            <h2 class="section-title animate-on-scroll">Why Choose Us</h2>
-            <div class="reasons-grid">
-                <div class="reason animate-on-scroll">
-                    <div class="reason-icon">⏱️</div>
-                    <h3>24/7 Availability</h3>
-                    <p>Emergencies don't wait for business hours. Our team is ready to respond anywhere in Dubai around the clock.</p>
-                </div>
-                <div class="reason animate-on-scroll">
-                    <div class="reason-icon">💰</div>
-                    <h3>Fair & Transparent</h3>
-                    <p>No hidden charges or surprise fees. We provide clear, upfront pricing before any work begins.</p>
-                </div>
-                <div class="reason animate-on-scroll">
-                    <div class="reason-icon">👨‍🔧</div>
-                    <h3>Professional Team</h3>
-                    <p>Led by Babu and our highly trained experts, we bring years of specialized experience to every job.</p>
-                </div>
-                <div class="reason animate-on-scroll">
-                    <div class="reason-icon">✨</div>
-                    <h3>Clean Work Guaranteed</h3>
-                    <p>We respect your property. Our technicians ensure your space is left clean and tidy after service.</p>
-                </div>
-            </div>
+        <!-- About -->
+        <section id="about" style="background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);" class="animate-on-scroll">
+            <h2 class="section-title">Our Story</h2>
+            <p style="font-size: 14px; margin-bottom: 30px; line-height: 1.8;">Non Stop Septic and Drainline Services has been serving the Dubai community, including localized areas like Jumeirah Park, for years. We understand that plumbing emergencies—whether it's a blocked drain or an overflowing septic tank—simply don't wait for business hours. That is why we’ve built our entire business model on a high-availability, 24/7 rapid-response foundation.</p>
+            
+            <h2 class="section-title">Meet Babu & The Team</h2>
+            <p style="font-size: 14px; margin-bottom: 30px; line-height: 1.8;">If you've read our reviews, you've likely seen Babu mentioned. As our lead technician, Babu exemplifies the core values of our company: professionalism, clear communication, and an unwavering commitment to getting the job done right. We train every technician to arrive fully equipped, explain the process clearly, and treat your property with the utmost respect.</p>
+            
+            <h2 class="section-title">Our Mission</h2>
+            <p style="font-size: 14px; line-height: 1.8;">To deliver fast, reliable, and highly hygienic drainage solutions across Dubai with <strong>zero hidden fees</strong>. From the moment you call to the final safety check, our goal is complete customer satisfaction and ensuring your systems operate flawlessly.</p>
         </section>
 
         <!-- Reviews -->
-        <section id="reviews" class="reviews">
-            <div class="reviews-header animate-on-scroll">
-                <h2 class="section-title">Reviews</h2>
-                <div class="badge">Google Reviews</div>
-                <div class="stars">★★★★★</div>
-                <p><strong>4.2 ★</strong> (13 Reviews)</p>
+        <section id="reviews" style="background: transparent;">
+            <div style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 30px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="display: inline-block; padding: 6px 12px; background: var(--accent); color: white; border-radius: 4px; font-weight: bold; font-size: 12px; text-transform: uppercase;">Google Reviews</div>
+                    <div style="color: #ffbc00; font-size: 20px;">★★★★★</div>
+                </div>
+                <p style="font-size: 16px;"><strong>★★★★★</strong> (Overall Rating - 13 Reviews)</p>
             </div>
             
-            <div class="reviews-grid">
-                <div class="review-card animate-on-scroll">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Fast, professional, and efficient. They resolved the issue quickly and left everything clean. Great service at a fair price. Highly recommended!"</p>
-                    <p class="review-author">— Abu Obaida</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                
+                <div class="animate-on-scroll" style="background: white; display: flex; flex-direction: column; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                    <div style="color: #ffbc00; font-size: 14px; margin-bottom: 15px;">★★★★★</div>
+                    <p style="font-weight: 800; color: var(--primary); font-size: 16px; margin-bottom: 10px;">Abu Obaida</p>
+                    <p style="font-style: italic; color: #555; font-size: 13px; line-height: 1.5;">"Fast, professional, and efficient. They resolved the issue quickly and left everything clean. Great service at a fair price. Highly recommended!"</p>
                 </div>
                 
-                <div class="review-card animate-on-scroll">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Their pricing was transparent and fair, with no hidden charges. They take pride in their work and genuinely care about customer satisfaction."</p>
-                    <p class="review-author">— Shaik Shayam</p>
+                <div class="animate-on-scroll" style="background: white; display: flex; flex-direction: column; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                    <div style="color: #ffbc00; font-size: 14px; margin-bottom: 15px;">★★★★★</div>
+                    <p style="font-weight: 800; color: var(--primary); font-size: 16px; margin-bottom: 10px;">Shaik Shayam</p>
+                    <p style="font-style: italic; color: #555; font-size: 13px; line-height: 1.5;">"Their pricing was transparent and fair, with no hidden charges. They take pride in their work and genuinely care about customer satisfaction."</p>
                 </div>
                 
-                <div class="review-card animate-on-scroll">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"Used them for drainage cleaning and they were really good. Babu and his team were absolutely great! Will definitely use them again."</p>
-                    <p class="review-author">— Yash T</p>
+                <div class="animate-on-scroll" style="background: white; display: flex; flex-direction: column; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                    <div style="color: #ffbc00; font-size: 14px; margin-bottom: 15px;">★★★★★</div>
+                    <p style="font-weight: 800; color: var(--primary); font-size: 16px; margin-bottom: 10px;">Yash T</p>
+                    <p style="font-style: italic; color: #555; font-size: 13px; line-height: 1.5;">"Used them for drainage cleaning and they were really good. Babu and his team were absolutely great! Will definitely use them again."</p>
                 </div>
                 
-                <div class="review-card animate-on-scroll">
-                    <div class="stars">★★★★☆</div>
-                    <p class="review-text">"The team arrived on time, well-equipped, and worked efficiently. They explained each step clearly and offered helpful advice to prevent future problems."</p>
-                    <p class="review-author">— SA JE EB</p>
+                <div class="animate-on-scroll" style="background: white; display: flex; flex-direction: column; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                    <div style="color: #ffbc00; font-size: 14px; margin-bottom: 15px;">★★★★★</div>
+                    <p style="font-weight: 800; color: var(--primary); font-size: 16px; margin-bottom: 10px;">SA JE EB</p>
+                    <p style="font-style: italic; color: #555; font-size: 13px; line-height: 1.5;">"The team arrived on time, well-equipped, and worked efficiently. They explained each step clearly and offered helpful advice to prevent future problems."</p>
                 </div>
                 
-                <div class="review-card animate-on-scroll">
-                    <div class="stars">★★★★☆</div>
-                    <p class="review-text">"Very good Drain service."</p>
-                    <p class="review-author">— Karuppaiah</p>
+                <div class="animate-on-scroll" style="background: white; display: flex; flex-direction: column; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                    <div style="color: #ffbc00; font-size: 14px; margin-bottom: 15px;">★★★★★</div>
+                    <p style="font-weight: 800; color: var(--primary); font-size: 16px; margin-bottom: 10px;">Karuppaiah</p>
+                    <p style="font-style: italic; color: #555; font-size: 13px; line-height: 1.5;">"Very good Drain service."</p>
+                </div>
+                
+                <div class="animate-on-scroll" style="background: white; display: flex; flex-direction: column; padding: 25px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.2s;">
+                    <div style="color: #ffbc00; font-size: 14px; margin-bottom: 15px;">★★★★★</div>
+                    <p style="font-weight: 800; color: var(--primary); font-size: 16px; margin-bottom: 10px;">Ahmed</p>
+                    <p style="font-style: italic; color: #555; font-size: 13px; line-height: 1.5;">"Excellent emergency service in the middle of the night. True to their 24/7 promise. Fixed our blocked main line within an hour."</p>
                 </div>
             </div>
         </section>

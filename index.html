@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non Stop Septic and Drainline Services | Dubai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a1628;
+            --accent: #FF6B00;
+            --accent-hover: #e55f00;
+            --bg-light: #f4f4f4;
+            --text-dark: #0a1628;
+            --text-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn, .btn-call {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .btn:hover, .btn-call:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 22, 40, 0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .nav-links a {
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:not(.btn):hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            margin-top: 60px;
+            min-height: 300px;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10, 22, 40, 0.85), rgba(10, 22, 40, 0.85)), 
+                        repeating-linear-gradient(45deg, #0a1628 0, #0a1628 10px, #0c1c32 10px, #0c1c32 20px);
+            border-bottom: 3px solid var(--accent);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--text-light);
+            color: white;
+            box-shadow: none;
+            padding: 12px 30px;
+            font-size: 16px;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .hero-buttons .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background-color: var(--accent);
+            color: white;
+            min-height: 40px;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Grid Wrapper */
+        .main-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 0.8fr 1.2fr;
+            padding: 40px 5%;
+            gap: 30px;
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .main-grid > section {
+            padding: 0;
+            background: transparent;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            text-align: left;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            grid-column-gap: 10px;
+            align-items: flex-start;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .service-icon {
+            font-size: 24px;
+            grid-column: 1;
+            grid-row: 1 / span 3;
+            line-height: 1;
+            margin-bottom: 0;
+        }
+
+        .service-card h3 {
+            font-size: 13px;
+            margin-bottom: 2px;
+            grid-column: 2;
+        }
+
+        .service-card p {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+            grid-column: 2;
+            line-height: 1.3;
+        }
+
+        .service-card a {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 10px;
+            grid-column: 2;
+            align-self: end;
+        }
+
+        .service-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            background-color: transparent;
+            color: var(--primary);
+        }
+
+        .reasons-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            list-style: none;
+        }
+
+        .reason {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+            flex-direction: row;
+        }
+
+        .reason-icon {
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            color: var(--accent);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            margin-bottom: 0;
+        }
+
+        .reason h3 {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        .reason p {
+            display: none;
+        }
+
+        /* Reviews */
+        .reviews {
+            background-color: transparent;
+        }
+
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .reviews-header .section-title {
+            margin-bottom: 0 !important;
+        }
+
+        .reviews-header .badge, 
+        .reviews-header > .stars {
+            display: none;
+        }
+
+        .reviews-header p {
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .reviews-header p strong {
+            font-size: 12px;
+        }
+
+        .reviews-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        }
+
+        .review-card .stars {
+            color: #ffbc00;
+            font-size: 12px;
+            letter-spacing: normal;
+            order: 1;
+            margin-bottom: 0;
+        }
+
+        .review-author {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 12px;
+            order: 2;
+            margin: 4px 0;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #555;
+            font-size: 11px;
+            line-height: 1.4;
+            order: 3;
+            margin: 0;
+        }
+
+        /* Contact & Quote Box */
+        .contact {
+            background: white;
+            padding: 40px 5% 0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: transparent;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .contact-info {
+            order: 2;
+            color: var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: right;
+            padding: 0;
+            background: transparent;
+        }
+
+        .contact-info h3, .contact-info > p, .info-item {
+            display: none;
+        }
+        
+        .contact-info-custom {
+            text-align: right;
+            font-size: 11px;
+            color: #666;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .contact-info-custom strong {
+            color: var(--primary);
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        .contact-info-custom p {
+            margin-bottom: 0;
+        }
+
+        .contact-form {
+            order: 1;
+            padding: 0;
+        }
+        
+        .contact-form h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        #quote-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: none;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 12px;
+            background: white;
+            color: var(--primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            padding: 10px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .submit-btn:hover {
+            background-color: #0c1c32;
+        }
+
+        /* Footer */
+        footer {
+            background-color: white;
+            color: #666;
+            text-align: right;
+            padding: 0 5% 40px;
+        }
+
+        .footer-logo {
+            display: none;
+        }
+
+        footer a {
+            color: inherit;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            margin-top: 10px;
+            font-size: 9px;
+            opacity: 0.6;
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .contact-info {
+                text-align: left;
+                order: 1; /* info then form */
+            }
+            .contact-info-custom {
+                text-align: left;
+            }
+            .contact-form {
+                order: 2;
+            }
+            footer {
+                text-align: left;
+                padding-top: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 0 20px;
+            }
+            .nav-links {
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 22, 40, 0.98);
+                flex-direction: column;
+                padding: 20px 0;
+                display: none;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav id="navbar">
+        <a href="#" class="logo">NON STOP <span>SEPTIC</span></a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+        <div class="nav-links" id="nav-links">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+            <a href="tel:0547970467" class="btn-call">Call Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content animate-on-scroll is-visible">
+            <h1>Dubai's 24/7 Septic & Drain Experts</h1>
+            <p>Fast, reliable, and transparent plumbing and drainage solutions for your home or business.</p>
+            <div class="hero-buttons">
+                <a href="tel:0547970467" class="btn">Call Now: 054 797 0467</a>
+                <a href="#contact" class="btn btn-outline">Get a Free Quote</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar animate-on-scroll is-visible">
+        <span>✓ Open 24/7</span>
+        <span>✓ Transparent Pricing</span>
+        <span>✓ Serving All Dubai</span>
+        <span>✓ Fast Response</span>
+    </div>
+
+    <!-- Main Grid Content Wrapper -->
+    <main class="main-grid">
+        <!-- Services -->
+        <section id="services">
+            <h2 class="section-title animate-on-scroll">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🚛</div>
+                    <h3>Septic Tank Cleaning</h3>
+                    <p>Professional pumping, cleaning, and maintenance for residential and commercial septic systems to prevent backups.</p>
+                    <a href="#contact">Learn More &rarr;</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🚿</div>
+                    <h3>Drain Line Cleaning</h3>
+                    <p>High-pressure jetting and clearing services to remove grease, sludge, and debris from your main drain lines.</p>
+                    <a href="#contact">Learn More &rarr;</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🪠</div>
+                    <h3>Drain Unclogging</h3>
+                    <p>Fast response emergency unclogging for sinks, toilets, showers, and floor drains. We guarantee clear flow.</p>
+                    <a href="#contact">Learn More &rarr;</a>
+                </div>
+                <div class="service-card animate-on-scroll">
+                    <div class="service-icon">🔍</div>
+                    <h3>System Inspection</h3>
+                    <p>Comprehensive camera inspections to identify cracks, root intrusions, or structural issues in your drainage system.</p>
+                    <a href="#contact">Learn More &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section id="about" class="why-us">
+            <h2 class="section-title animate-on-scroll">Why Choose Us</h2>
+            <div class="reasons-grid">
+                <div class="reason animate-on-scroll">
+                    <div class="reason-icon">⏱️</div>
+                    <h3>24/7 Availability</h3>
+                    <p>Emergencies don't wait for business hours. Our team is ready to respond anywhere in Dubai around the clock.</p>
+                </div>
+                <div class="reason animate-on-scroll">
+                    <div class="reason-icon">💰</div>
+                    <h3>Fair & Transparent</h3>
+                    <p>No hidden charges or surprise fees. We provide clear, upfront pricing before any work begins.</p>
+                </div>
+                <div class="reason animate-on-scroll">
+                    <div class="reason-icon">👨‍🔧</div>
+                    <h3>Professional Team</h3>
+                    <p>Led by Babu and our highly trained experts, we bring years of specialized experience to every job.</p>
+                </div>
+                <div class="reason animate-on-scroll">
+                    <div class="reason-icon">✨</div>
+                    <h3>Clean Work Guaranteed</h3>
+                    <p>We respect your property. Our technicians ensure your space is left clean and tidy after service.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section id="reviews" class="reviews">
+            <div class="reviews-header animate-on-scroll">
+                <h2 class="section-title">Reviews</h2>
+                <div class="badge">Google Reviews</div>
+                <div class="stars">★★★★★</div>
+                <p><strong>4.2 ★</strong> (13 Reviews)</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card animate-on-scroll">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Fast, professional, and efficient. They resolved the issue quickly and left everything clean. Great service at a fair price. Highly recommended!"</p>
+                    <p class="review-author">— Abu Obaida</p>
+                </div>
+                
+                <div class="review-card animate-on-scroll">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Their pricing was transparent and fair, with no hidden charges. They take pride in their work and genuinely care about customer satisfaction."</p>
+                    <p class="review-author">— Shaik Shayam</p>
+                </div>
+                
+                <div class="review-card animate-on-scroll">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Used them for drainage cleaning and they were really good. Babu and his team were absolutely great! Will definitely use them again."</p>
+                    <p class="review-author">— Yash T</p>
+                </div>
+                
+                <div class="review-card animate-on-scroll">
+                    <div class="stars">★★★★☆</div>
+                    <p class="review-text">"The team arrived on time, well-equipped, and worked efficiently. They explained each step clearly and offered helpful advice to prevent future problems."</p>
+                    <p class="review-author">— SA JE EB</p>
+                </div>
+                
+                <div class="review-card animate-on-scroll">
+                    <div class="stars">★★★★☆</div>
+                    <p class="review-text">"Very good Drain service."</p>
+                    <p class="review-author">— Karuppaiah</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="contact-container animate-on-scroll">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p>Need urgent service or a free quote? Contact us directly and our team will assist you immediately.</p>
+                
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div>
+                        <p>Call us 24/7</p>
+                        <a href="tel:0547970467" class="phone-large">054 797 0467</a>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <p>Service Area</p>
+                        <p>Al Worood 1 St, Al Thanyah Fifth<br>Jumeirah Park, Dubai<br>Serving Dubai & Nearby Areas</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-custom">
+                    <strong>Non Stop Septic & Drainline Services</strong>
+                    <p>Al Worood 1 St, Al Thanyah Fifth, Jumeirah Park, Dubai</p>
+                    <p>Phone: 054 797 0467</p>
+                    <p style="margin-top:10px; font-weight:700; color:var(--accent);">Available 24/7 for Emergencies</p>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Request a Free Quote</h3>
+                <form id="quote-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Your Name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required placeholder="Phone Number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Service Needed</label>
+                        <select id="service" class="form-control" required>
+                            <option value="">Select Service Type</option>
+                            <option value="septic">Septic Tank Cleaning</option>
+                            <option value="drain-line">Drain Line Cleaning</option>
+                            <option value="unclogging">Drain Unclogging</option>
+                            <option value="inspection">System Inspection</option>
+                            <option value="other">Other / Emergency</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" placeholder="Briefly describe your issue..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">NON STOP <span>SEPTIC</span> AND DRAINLINE SERVICES</div>
+        <p style="display:none;">Serving Dubai with professional, transparent, and fast plumbing solutions.</p>
+        <p style="display:none;"><a href="tel:0547970467">054 797 0467</a> | Al Worood 1 St, Al Thanyah Fifth, Jumeirah Park, Dubai</p>
+        <p style="display:none;"><a href="https://maps.google.com/?q=Al+Worood+1+St,+Al+Thanyah+Fifth,+Jumeirah+Park,+Dubai" target="_blank" rel="noopener noreferrer">View on Google Maps</a></p>
+        <div class="copyright">&copy; 2025 Non Stop Septic. All rights reserved.</div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Form Submission
+        document.getElementById('quote-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you! We'll call you shortly.");
+            this.reset();
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

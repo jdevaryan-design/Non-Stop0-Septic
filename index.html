@@ -617,6 +617,10 @@
                 display: block;
             }
 
+            .logo {
+                font-size: 14px;
+            }
+
             .hero h1 {
                 font-size: 32px;
             }
@@ -631,7 +635,7 @@
 
     <!-- Nav -->
     <nav id="navbar">
-        <a href="#" class="logo">NON STOP <span>SEPTIC</span></a>
+        <a href="#" class="logo">NON STOP <span>SEPTIC</span> AND <span>DRAINLINE</span> SERVICES</a>
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
         <div class="nav-links" id="nav-links">
             <a href="#services">Services</a>
@@ -874,10 +878,29 @@
 
     <!-- Scripts -->
     <script>
-        // Form Submission
+        // Form Submission to WhatsApp
         document.getElementById('quote-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert("Thank you! We'll call you shortly.");
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            let serviceText = "";
+            switch(service) {
+                case "septic": serviceText = "Septic Tank Cleaning"; break;
+                case "drain-line": serviceText = "Drain Line Cleaning"; break;
+                case "unclogging": serviceText = "Drain Unclogging"; break;
+                case "inspection": serviceText = "System Inspection"; break;
+                case "other": serviceText = "Other / Emergency"; break;
+                default: serviceText = service;
+            }
+            
+            const text = `*New Quote Request*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Service:* ${serviceText}%0A*Message:* ${message}`;
+            const whatsappUrl = `https://wa.me/971547970467?text=${text}`;
+            
+            window.open(whatsappUrl, '_blank');
             this.reset();
         });
 
